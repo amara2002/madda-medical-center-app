@@ -173,9 +173,9 @@ export const hospitalImages = {
       caption: "Operating Theater",
     },
     {
-      src: "/images/facility-ambulance.jpeg",
-      alt: "Ambulance at MADDA Medical Center",
-      caption: "Ambulance",
+      src: "/images/facility-ICU.jpeg",
+      alt: "Intensive Care Unit at MADDA Medical Center",
+      caption: "Intensive Care Unit",
     },
   ],
 } as const;
