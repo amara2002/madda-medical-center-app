@@ -1,7 +1,5 @@
 // =============================================================
 // MADDA MEDICAL CENTER — institutional profile data
-// Source: "INSTITUTIONAL PROFILE OF MADDA MEDICAL CENTER"
-// All facts verified against official profile document.
 // =============================================================
 
 export const SITE = {
@@ -34,18 +32,25 @@ export const DIRECTIONS_URL = `https://www.google.com/maps/search/?api=1&query=$
   SITE.mapQuery
 )}`;
 
-// ─── Navigation ───────────────────────────────────────────────
+// ─── Navigation (Main — 5 items) ────────────────────────────
 export const NAV = [
   { label: "Home", to: "/" },
   { label: "About Us", to: "/about" },
   { label: "Our Services", to: "/services" },
   { label: "Our Facilities", to: "/facilities" },
   { label: "Appointments", to: "/appointments" },
+] as const;
+
+// ─── Footer-only links ───────────────────────────────────────
+export const FOOTER_LINKS = [
+  { label: "Our Team", to: "/staff" },
   { label: "Updates", to: "/updates" },
+  { label: "Feedback", to: "/suggestions" },
+  { label: "FAQs", to: "/faq" },
   { label: "Contact Us", to: "/contact" },
 ] as const;
 
-// ─── Hospital capacity (Home + About stats) ──────────────────
+// ─── Hospital capacity ──────────────────────────────────────
 export const CAPACITY = [
   { label: "Patient Beds", value: "112" },
   { label: "Wards", value: "18" },
@@ -66,8 +71,7 @@ export const CLINICAL_SERVICES = [
   {
     slug: "inpatient",
     title: "Inpatient Services",
-    summary:
-      "Admission and continuous care across 18 wards with 112 beds.",
+    summary: "Admission and continuous care across 18 wards with 112 beds.",
     icon: "bed" as const,
   },
   {
@@ -94,8 +98,7 @@ export const CLINICAL_SERVICES = [
   {
     slug: "pediatric",
     title: "Pediatric Care",
-    summary:
-      "Specialized medical care for infants, children, and adolescents.",
+    summary: "Specialized medical care for infants, children, and adolescents.",
     icon: "heart" as const,
   },
   {
@@ -112,34 +115,29 @@ export const DIAGNOSTIC_SERVICES = [
   {
     slug: "laboratory",
     title: "Laboratory Services",
-    summary:
-      "On-site laboratory testing supporting diagnosis and treatment.",
+    summary: "On-site laboratory testing supporting diagnosis and treatment.",
     icon: "flask" as const,
   },
   {
     slug: "radiology",
     title: "Radiology & Imaging",
-    summary:
-      "Radiology and imaging services to support accurate diagnosis.",
+    summary: "Radiology and imaging services to support accurate diagnosis.",
     icon: "scan" as const,
   },
   {
     slug: "ultrasound",
     title: "Ultrasound Services",
-    summary:
-      "Ultrasound imaging for diagnostic assessment and monitoring.",
+    summary: "Ultrasound imaging for diagnostic assessment and monitoring.",
     icon: "waves" as const,
   },
   {
     slug: "immunization",
     title: "Immunization",
-    summary:
-      "Routine immunization services supporting community health.",
+    summary: "Routine immunization services supporting community health.",
     icon: "syringe" as const,
   },
 ];
 
-// Combined service list (used by Home preview + Services page)
 export const SERVICES = [...CLINICAL_SERVICES, ...DIAGNOSTIC_SERVICES];
 
 // ─── Facilities gallery ──────────────────────────────────────
@@ -181,6 +179,104 @@ export const hospitalImages = {
     },
   ],
 } as const;
+
+// ─── Medical Team (Doctors & Nurses) ─────────────────────────
+export const MEDICAL_TEAM = [
+  {
+    name: "Ibrahim Garba",
+    role: "Laboratory Manager",
+    image: "/images/doctors/doctor-1.jpeg",
+  },
+  {
+    name: "Dr. Jonathan Shamavu Benjamin",
+    role: "Covering Doctor",
+    image: "/images/doctors/doctor-2.jpeg",
+  },
+  {
+    name: "Sedia Edo Fokoh",
+    role: "Midwife",
+    image: "/images/doctors/doctor-3.jpeg",
+  },
+  {
+    name: "Melvin D. Sumoh",
+    role: "Physician Assistant",
+    image: "/images/doctors/doctor-4.jpeg",
+  },
+  {
+    name: "Nurse Mary Smith",
+    role: "Midwife",
+    image: "/images/doctors/nurse-2.jpeg",
+  },
+] as const;
+
+// ─── Full Staff Directory ────────────────────────────────────
+export type StaffMember = {
+  id: string
+  name: string
+  role: string
+  specialty: string
+  qualifications: string[]
+  bio: string
+  image: string
+}
+
+export const STAFF_DIRECTORY: StaffMember[] = [
+  {
+    id: "ibrahim-garba",
+    name: "Ibrahim Garba",
+    role: "Laboratory Manager",
+    specialty: "Medical Laboratory Science",
+    qualifications: [
+      "BSc in Medical Laboratory Science",
+      "ISO 15189 Quality Management & IPC",
+    ],
+    bio: "Mr. Garba leads laboratory operations and diagnostic quality assurance at MADDA Medical Center, bringing extensive experience in clinical diagnostics and public health.",
+    image: "/images/doctors/doctor-1.jpeg",
+  },
+  {
+    id: "dr-jonathan-shamavu-benjamin",
+    name: "Dr. Jonathan Shamavu Benjamin",
+    role: "Covering Doctor",
+    specialty: "General Practitioner",
+    qualifications: [
+      "MD, Doctor of Medicine",
+      "Licensed by the Liberia Medical and Dental Council (LMDC)",
+    ],
+    bio: "Dr. Benjamin serves MADDA Medical Center with a commitment to quality, compassionate, and patient-centred medical care.",
+    image: "/images/doctors/doctor-2.jpeg",
+  },
+  {
+    id: "sedia-edo-fokoh",
+    name: "Sedia Edo Fokoh",
+    role: "Midwife",
+    specialty: "Maternal & Reproductive Health",
+    qualifications: [
+      "Associate of Science in Midwifery (ASM), Makita Ford School of Health Science",
+    ],
+    bio: "Ms. Fokoh provides maternal, reproductive, and newborn care at MADDA Medical Center, bringing hands-on clinical experience in safe motherhood and community healthcare.",
+    image: "/images/doctors/doctor-3.jpeg",
+  },
+  {
+    id: "melvin-d-sumoh",
+    name: "Melvin D. Sumoh",
+    role: "Physician Assistant",
+    specialty: "General Clinical Medicine",
+    qualifications: [
+      "Diploma in Physician Assistant Training, TNIMA (JFK Medical Center)",
+    ],
+    bio: "Mr. Sumoh delivers clinical care at MADDA Medical Center with extensive experience across clinical medicine, healthcare administration, and supervisory leadership.",
+    image: "/images/doctors/doctor-4.jpeg",
+  },
+  {
+    id: "nurse-mary-smith",
+    name: "Nurse Mary Smith",
+    role: "Midwife",
+    specialty: "Maternal Care",
+    qualifications: ["Diploma in Midwifery", "Certified Midwife"],
+    bio: "Nurse Mary supports mothers through pregnancy and delivery with compassion and expertise.",
+    image: "/images/doctors/nurse-2.jpeg",
+  },
+];
 
 // ─── About page content ──────────────────────────────────────
 export const ABOUT = {

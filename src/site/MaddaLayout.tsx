@@ -1,7 +1,7 @@
 import { Link, useLocation } from '@tanstack/react-router'
 import { ArrowUpRight, Menu, Phone, X } from 'lucide-react'
 import { useEffect, useState, type ReactNode } from 'react'
-import { NAV, SITE } from '@/lib/madda-data'
+import { NAV, FOOTER_LINKS, SITE } from '@/lib/madda-data'
 
 export function MaddaLayout({ children }: { children: ReactNode }) {
   const location = useLocation()
@@ -18,24 +18,23 @@ export function MaddaLayout({ children }: { children: ReactNode }) {
     <div className="min-h-dvh bg-background text-foreground">
       {/* Top strip */}
       <div className="bg-primary px-4 py-2 text-center text-xs font-semibold tracking-wide text-primary-foreground">
-        <span className="font-bold text-accent">NEWLY OPENED</span> · Serving Grand Cape Mount County since September 2026 · <a href={`tel:${SITE.phones[0].tel}`} className="underline hover:text-accent">Call {SITE.phones[0].label}</a>
+        <span className="font-bold text-accent">NEWLY OPENED</span> · Serving Grand Cape Mount County since September 2026 ·{' '}
+        <a href={`tel:${SITE.phones[0].tel}`} className="underline hover:text-accent">
+          Call {SITE.phones[0].label}
+        </a>
       </div>
 
       {/* Header */}
       <header className="sticky top-0 z-40 border-b border-border/80 bg-background/95 backdrop-blur-md">
         <div className="mx-auto flex h-[76px] max-w-7xl items-center justify-between px-5 lg:px-8">
-          <Link to="/" className="group flex items-center gap-3" onClick={() => setOpen(false)}>
-            <div className="grid h-11 w-11 place-items-center rounded-2xl bg-primary text-primary-foreground shadow-md transition-transform duration-200 group-hover:scale-105">
-              <span className="text-2xl font-bold leading-none">M</span>
-            </div>
-            <div>
-              <p className="font-serif text-lg font-bold leading-none tracking-tight text-primary">
-                {SITE.shortName}
-              </p>
-              <p className="mt-1 text-[10px] font-bold uppercase tracking-[0.18em] text-muted-foreground">
-                Medical Center
-              </p>
-            </div>
+          
+          {/* Logo */}
+          <Link to="/" className="group flex items-center" onClick={() => setOpen(false)}>
+            <img 
+              src="/images/madda-logo.png" 
+              alt="MADDA Medical Center Logo" 
+              className="h-12 w-auto object-contain transition-transform duration-200 group-hover:scale-105"
+            />
           </Link>
 
           <nav aria-label="Primary navigation" className="hidden items-center gap-7 lg:flex">
@@ -94,6 +93,21 @@ export function MaddaLayout({ children }: { children: ReactNode }) {
                   {item.label}
                 </Link>
               ))}
+              <div className="my-2 h-px bg-border" aria-hidden="true" />
+              {FOOTER_LINKS.map((item) => (
+                <Link
+                  key={item.to}
+                  to={item.to}
+                  onClick={() => setOpen(false)}
+                  className={`rounded-xl px-4 py-3 text-sm font-medium ${
+                    location.pathname === item.to
+                      ? 'bg-secondary text-primary'
+                      : 'text-muted-foreground hover:bg-muted hover:text-primary'
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              ))}
               <Link
                 to="/contact"
                 onClick={() => setOpen(false)}
@@ -112,17 +126,14 @@ export function MaddaLayout({ children }: { children: ReactNode }) {
       <footer className="bg-[oklch(0.2_0.04_242)] text-primary-foreground mt-auto">
         <div className="mx-auto grid max-w-7xl gap-12 px-5 py-14 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1.2fr] lg:px-8">
           <div>
-            <div className="flex items-center gap-3">
-              <div className="grid h-11 w-11 place-items-center rounded-2xl bg-accent text-accent-foreground">
-                <span className="text-2xl font-bold">M</span>
-              </div>
-              <div>
-                <p className="font-serif text-lg font-bold">MADDA</p>
-                <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-primary-foreground/60">
-                  Medical Center
-                </p>
-              </div>
-            </div>
+            {/* Footer Logo */}
+            <Link to="/" className="inline-block bg-white rounded-2xl p-2 shadow-sm">
+              <img 
+                src="/images/madda-logo.png" 
+                alt="MADDA Medical Center Logo" 
+                className="h-16 w-auto object-contain"
+              />
+            </Link>
             <p className="mt-5 max-w-xs font-serif text-xl italic text-primary-foreground/90">
               {SITE.tagline}.
             </p>
@@ -132,9 +143,11 @@ export function MaddaLayout({ children }: { children: ReactNode }) {
           </div>
 
           <div>
-            <p className="mb-4 text-xs font-bold uppercase tracking-[0.16em] text-accent">Explore</p>
+            <p className="mb-4 text-xs font-bold uppercase tracking-[0.16em] text-accent">
+              Explore
+            </p>
             <div className="flex flex-col gap-3 text-sm text-primary-foreground/70">
-              {NAV.slice(0, 4).map((item) => (
+              {NAV.map((item) => (
                 <Link key={item.to} to={item.to} className="transition-colors hover:text-accent">
                   {item.label}
                 </Link>
@@ -143,17 +156,22 @@ export function MaddaLayout({ children }: { children: ReactNode }) {
           </div>
 
           <div>
-            <p className="mb-4 text-xs font-bold uppercase tracking-[0.16em] text-accent">Services</p>
+            <p className="mb-4 text-xs font-bold uppercase tracking-[0.16em] text-accent">
+              Resources
+            </p>
             <div className="flex flex-col gap-3 text-sm text-primary-foreground/70">
-              <Link to="/services" className="hover:text-accent">Outpatient Services</Link>
-              <Link to="/services" className="hover:text-accent">Surgical Services</Link>
-              <Link to="/services" className="hover:text-accent">Maternity Care</Link>
-              <Link to="/services" className="hover:text-accent">Laboratory & Imaging</Link>
+              {FOOTER_LINKS.map((item) => (
+                <Link key={item.to} to={item.to} className="transition-colors hover:text-accent">
+                  {item.label}
+                </Link>
+              ))}
             </div>
           </div>
 
           <div>
-            <p className="mb-4 text-xs font-bold uppercase tracking-[0.16em] text-accent">Find us</p>
+            <p className="mb-4 text-xs font-bold uppercase tracking-[0.16em] text-accent">
+              Find us
+            </p>
             <address className="not-italic text-sm leading-7 text-primary-foreground/70">
               {SITE.address.street}<br />
               {SITE.address.district}<br />
@@ -197,6 +215,28 @@ export function MaddaLayout({ children }: { children: ReactNode }) {
         <Phone className="h-4 w-4" />
         Call Us
       </a>
+    </div>
+  )
+}
+
+export function SectionHeading({
+  eyebrow,
+  title,
+  copy,
+}: {
+  eyebrow: string
+  title: string
+  copy?: string
+}) {
+  return (
+    <div className="max-w-2xl">
+      <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-primary">
+        {eyebrow}
+      </p>
+      <h2 className="font-serif text-3xl font-bold tracking-tight text-foreground sm:text-4xl lg:text-5xl">
+        {title}
+      </h2>
+      {copy && <p className="mt-5 text-base leading-7 text-muted-foreground">{copy}</p>}
     </div>
   )
 }

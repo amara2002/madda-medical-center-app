@@ -16,6 +16,8 @@ import { Route as ContactRouteImport } from './routes/contact'
 import { Route as FacilitiesRouteImport } from './routes/facilities'
 import { Route as FaqRouteImport } from './routes/faq'
 import { Route as ServicesRouteImport } from './routes/services'
+import { Route as StaffRouteImport } from './routes/staff'
+import { Route as SuggestionsRouteImport } from './routes/suggestions'
 import { Route as UpdatesRouteImport } from './routes/updates'
 
 const IndexRoute = IndexRouteImport.update({
@@ -53,6 +55,16 @@ const ServicesRoute = ServicesRouteImport.update({
   path: '/services',
   getParentRoute: () => rootRouteImport,
 } as any)
+const StaffRoute = StaffRouteImport.update({
+  id: '/staff',
+  path: '/staff',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SuggestionsRoute = SuggestionsRouteImport.update({
+  id: '/suggestions',
+  path: '/suggestions',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const UpdatesRoute = UpdatesRouteImport.update({
   id: '/updates',
   path: '/updates',
@@ -67,6 +79,8 @@ export interface FileRoutesByFullPath {
   '/facilities': typeof FacilitiesRoute
   '/faq': typeof FaqRoute
   '/services': typeof ServicesRoute
+  '/staff': typeof StaffRoute
+  '/suggestions': typeof SuggestionsRoute
   '/updates': typeof UpdatesRoute
 }
 export interface FileRoutesByTo {
@@ -77,6 +91,8 @@ export interface FileRoutesByTo {
   '/facilities': typeof FacilitiesRoute
   '/faq': typeof FaqRoute
   '/services': typeof ServicesRoute
+  '/staff': typeof StaffRoute
+  '/suggestions': typeof SuggestionsRoute
   '/updates': typeof UpdatesRoute
 }
 export interface FileRoutesById {
@@ -88,6 +104,8 @@ export interface FileRoutesById {
   '/facilities': typeof FacilitiesRoute
   '/faq': typeof FaqRoute
   '/services': typeof ServicesRoute
+  '/staff': typeof StaffRoute
+  '/suggestions': typeof SuggestionsRoute
   '/updates': typeof UpdatesRoute
 }
 export interface FileRouteTypes {
@@ -100,6 +118,8 @@ export interface FileRouteTypes {
     | '/facilities'
     | '/faq'
     | '/services'
+    | '/staff'
+    | '/suggestions'
     | '/updates'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -110,6 +130,8 @@ export interface FileRouteTypes {
     | '/facilities'
     | '/faq'
     | '/services'
+    | '/staff'
+    | '/suggestions'
     | '/updates'
   id:
     | '__root__'
@@ -120,6 +142,8 @@ export interface FileRouteTypes {
     | '/facilities'
     | '/faq'
     | '/services'
+    | '/staff'
+    | '/suggestions'
     | '/updates'
   fileRoutesById: FileRoutesById
 }
@@ -131,6 +155,8 @@ export interface RootRouteChildren {
   FacilitiesRoute: typeof FacilitiesRoute
   FaqRoute: typeof FaqRoute
   ServicesRoute: typeof ServicesRoute
+  StaffRoute: typeof StaffRoute
+  SuggestionsRoute: typeof SuggestionsRoute
   UpdatesRoute: typeof UpdatesRoute
 }
 
@@ -185,6 +211,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/staff': {
+      id: '/staff'
+      path: '/staff'
+      fullPath: '/staff'
+      preLoaderRoute: typeof StaffRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/suggestions': {
+      id: '/suggestions'
+      path: '/suggestions'
+      fullPath: '/suggestions'
+      preLoaderRoute: typeof SuggestionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/updates': {
       id: '/updates'
       path: '/updates'
@@ -203,17 +243,10 @@ const rootRouteChildren: RootRouteChildren = {
   FacilitiesRoute: FacilitiesRoute,
   FaqRoute: FaqRoute,
   ServicesRoute: ServicesRoute,
+  StaffRoute: StaffRoute,
+  SuggestionsRoute: SuggestionsRoute,
   UpdatesRoute: UpdatesRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { createStart } from '@tanstack/react-start'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-  }
-}

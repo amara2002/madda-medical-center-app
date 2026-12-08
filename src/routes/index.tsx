@@ -1,7 +1,8 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
-import { ArrowUpRight, MapPin, Phone, Clock } from 'lucide-react'
+import { ArrowUpRight, MapPin, Phone, Clock, MessageSquareHeart } from 'lucide-react'
 import { SectionHeading } from '@/site/SectionHeading'
 import { ServiceCard } from '@/site/ServiceCard'
+import { TeamSlider } from '@/site/TeamSlider'
 import { Button } from '@/components/ui/button'
 import {
   SITE,
@@ -26,16 +27,11 @@ function HomePage() {
               <span className="h-2 w-2 rounded-full bg-accent animate-pulse"></span>
               Now Open · November 2026
             </div>
-            
             <h1 className="mt-6 font-serif text-4xl font-bold leading-tight tracking-tight sm:text-5xl lg:text-6xl">
               {SITE.name}
             </h1>
-            <p className="mt-4 font-serif text-xl italic text-white/90">
-              {SITE.tagline}
-            </p>
-            <p className="mt-6 max-w-xl text-base leading-7 text-white/80">
-              {SITE.description}
-            </p>
+            <p className="mt-4 font-serif text-xl italic text-white/90">{SITE.tagline}</p>
+            <p className="mt-6 max-w-xl text-base leading-7 text-white/80">{SITE.description}</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Button asChild size="lg">
                 <a href={`tel:${SITE.phones[0].tel}`}>
@@ -45,21 +41,17 @@ function HomePage() {
               </Button>
               <Button asChild size="lg" variant="outline" className="bg-white/10 text-white border-white/30 hover:bg-white/20">
                 <Link to="/services">
-                  Our Services
-                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                  Our Services <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
               </Button>
             </div>
           </div>
-
           <div className="relative aspect-[4/3] overflow-hidden rounded-3xl shadow-2xl ring-1 ring-white/20">
             <img
               src={hospitalImages.hero.src}
               alt={hospitalImages.hero.alt}
               className="h-full w-full object-cover"
-              onError={(e) => {
-                ;(e.currentTarget as HTMLImageElement).style.display = 'none'
-              }}
+              onError={(e) => { ;(e.currentTarget as HTMLImageElement).style.display = 'none' }}
             />
           </div>
         </div>
@@ -71,15 +63,13 @@ function HomePage() {
           {CAPACITY.map((stat) => (
             <div key={stat.label} className="bg-card px-6 py-8 text-center">
               <p className="font-serif text-4xl font-bold text-primary">{stat.value}</p>
-              <p className="mt-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                {stat.label}
-              </p>
+              <p className="mt-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">{stat.label}</p>
             </div>
           ))}
         </div>
       </section>
 
-      {/* Quick appointment action (Kelinah Style) */}
+      {/* Quick appointment action */}
       <section className="bg-muted/40 py-12">
         <div className="mx-auto max-w-7xl px-5 lg:px-8">
           <div className="grid gap-6 rounded-3xl border border-border bg-card p-8 shadow-sm sm:grid-cols-[auto_1fr_auto] sm:items-center sm:gap-8 lg:p-10">
@@ -89,15 +79,12 @@ function HomePage() {
             <div>
               <p className="eyebrow">Outpatient clinics</p>
               <h2 className="mt-1 font-serif text-2xl font-bold">75 patients seen every day</h2>
-              <p className="mt-1 text-sm text-muted-foreground">
-                Walk in during operating hours or call ahead to plan your visit.
-              </p>
+              <p className="mt-1 text-sm text-muted-foreground">Walk in during operating hours or call ahead to plan your visit.</p>
             </div>
             <div className="flex flex-col gap-2 sm:flex-row">
               <Button asChild size="lg">
                 <a href={`tel:${SITE.phones[0].tel}`}>
-                  <Phone className="h-4 w-4" />
-                  Call to book
+                  <Phone className="h-4 w-4" /> Call to book
                 </a>
               </Button>
               <Button asChild size="lg" variant="outline">
@@ -123,7 +110,6 @@ function HomePage() {
               </Button>
             </div>
           </div>
-
           <div className="space-y-3 rounded-2xl border border-border bg-card p-6 shadow-sm">
             <div className="flex items-start gap-3">
               <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
@@ -140,9 +126,7 @@ function HomePage() {
               <div className="text-sm leading-6">
                 <p className="font-semibold text-foreground">Call us</p>
                 {SITE.phones.map((p) => (
-                  <a key={p.tel} href={`tel:${p.tel}`} className="block text-primary hover:underline">
-                    {p.label}
-                  </a>
+                  <a key={p.tel} href={`tel:${p.tel}`} className="block text-primary hover:underline">{p.label}</a>
                 ))}
               </div>
             </div>
@@ -155,8 +139,7 @@ function HomePage() {
             </div>
             <Button asChild variant="secondary" className="mt-2 w-full">
               <a href={DIRECTIONS_URL} target="_blank" rel="noopener noreferrer">
-                Get directions
-                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                Get directions <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </a>
             </Button>
           </div>
@@ -178,11 +161,53 @@ function HomePage() {
           </div>
           <div className="mt-10">
             <Button asChild>
-              <Link to="/services">
-                View all services
-                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
+              <Link to="/services">View all services <ArrowUpRight className="h-4 w-4" aria-hidden="true" /></Link>
             </Button>
+          </div>
+        </div>
+      </section>
+
+      {/* Medical Team Slider */}
+      <section className="mx-auto max-w-7xl px-5 py-16 lg:px-8">
+        <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
+          <div>
+            <SectionHeading
+              eyebrow="Meet our team"
+              title="Dedicated professionals, ready to serve you"
+              copy="Our qualified doctors, nurses, and midwives are committed to providing compassionate care for every patient."
+            />
+            <div className="mt-6">
+              <Button asChild variant="link" className="px-0">
+                <Link to="/staff">View full staff directory →</Link>
+              </Button>
+            </div>
+          </div>
+          <TeamSlider />
+        </div>
+      </section>
+
+      {/* Patient Feedback Section */}
+      <section className="bg-muted/40 py-16 lg:py-20">
+        <div className="mx-auto max-w-4xl px-5 lg:px-8">
+          <div className="rounded-3xl border border-border bg-card p-8 text-center shadow-sm sm:p-12">
+            <div className="mx-auto grid h-16 w-16 place-items-center rounded-2xl bg-primary/10 text-primary">
+              <MessageSquareHeart className="h-8 w-8" />
+            </div>
+            <h2 className="mt-6 font-serif text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+              Your feedback matters
+            </h2>
+            <p className="mx-auto mt-4 max-w-xl text-base leading-7 text-muted-foreground">
+              Help us improve our care. Whether you have a compliment, a concern, or a
+              suggestion, we read every message and use it to serve you better.
+            </p>
+            <div className="mt-8 flex flex-wrap justify-center gap-3">
+              <Button asChild size="lg">
+                <Link to="/suggestions">Share your feedback</Link>
+              </Button>
+              <Button asChild size="lg" variant="outline">
+                <Link to="/contact">Contact Us</Link>
+              </Button>
+            </div>
           </div>
         </div>
       </section>
@@ -190,9 +215,7 @@ function HomePage() {
       {/* CTA */}
       <section className="mx-auto max-w-7xl px-5 py-16 lg:px-8 lg:py-20">
         <div className="rounded-3xl bg-primary px-8 py-12 text-center text-primary-foreground sm:px-12">
-          <h2 className="font-serif text-3xl font-bold sm:text-4xl">
-            Have a question for MADDA?
-          </h2>
+          <h2 className="font-serif text-3xl font-bold sm:text-4xl">Have a question for MADDA?</h2>
           <p className="mx-auto mt-4 max-w-xl text-base text-primary-foreground/85">
             Send us a message and our team will respond as soon as possible.
           </p>
